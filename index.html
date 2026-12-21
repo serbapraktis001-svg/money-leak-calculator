@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Money Leak Calculator — What Could Your AI-Built App Be Losing Per Day? | LaunchSafe</title>
+<meta name="description" content="Estimate how much revenue free-riders and bill-burners could be costing your Lovable, Bolt, v0, or Cursor app per day. Free, no sign-up, nothing leaves your browser.">
+<style>
+  :root{
+    --bg:#0a1628; --panel:#10233f; --panel2:#0d1d36; --line:#1e3a5f;
+    --text:#e8eef7; --muted:#9db4d0; --amber:#f5a623; --teal:#2dd4bf;
+    --red:#fb7185; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;padding:20px 16px 48px}
+  .wrap{max-width:880px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;letter-spacing:.18em;font-weight:700;color:var(--amber);font-size:14px;text-transform:uppercase}
+  .shield{width:30px;height:30px;flex:0 0 auto}
+  h1{font-size:clamp(28px,5.5vw,44px);line-height:1.12;margin:18px 0 10px}
+  h1 .hl{color:var(--amber)}
+  .sub{color:var(--muted);font-size:clamp(15px,2.4vw,18px);max-width:680px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
+  label{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
+  label:first-of-type{margin-top:0}
+  .row{display:flex;align-items:center;gap:10px}
+  input[type=number]{width:120px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:17px;padding:9px 11px}
+  input[type=number]:focus{outline:2px solid var(--teal);outline-offset:1px}
+  input[type=range]{flex:1;accent-color:var(--amber);min-width:0}
+  .unit{color:var(--muted);font-size:14px;white-space:nowrap}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .total{text-align:center;padding:8px 0 2px}
+  .total .per-day{font-size:clamp(42px,8vw,64px);font-weight:800;color:var(--red);line-height:1.05}
+  .total .label{color:var(--muted);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+  .total .per-month{font-size:19px;margin-top:6px}
+  .total .per-year{color:var(--muted);font-size:14px}
+  .thief{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:13px 0 3px;margin-top:13px}
+  .thief .name{font-weight:700}
+  .thief .desc{color:var(--muted);font-size:13px}
+  .thief .amt{text-align:right;white-space:nowrap}
+  .thief .amt b{font-size:18px}
+  .thief .amt span{display:block;color:var(--muted);font-size:12.5px}
+  .assumptions{margin-top:18px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;color:var(--muted);font-size:14px}
+  .assumptions b{color:var(--text)}
+  .assumptions ul{margin:8px 0 0 18px}
+  .cta{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  @media(max-width:720px){.cta{grid-template-columns:1fr}}
+  .cta a{display:block;text-decoration:none;border-radius:var(--radius);padding:20px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+  .cta a.primary{background:var(--amber);color:#1a1206;border-color:var(--amber)}
+  .cta .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  .cta .title{font-size:20px;font-weight:800;margin:4px 0 6px}
+  .cta p{font-size:14px;opacity:.85}
+  .copybtn{margin-top:16px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:9px 14px;font-size:14px;cursor:pointer}
+  .copybtn:hover{color:var(--text);border-color:var(--teal)}
+  footer{margin-top:30px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <svg class="shield" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11C7.4 20.4 4 16 4 11V5l8-3z" stroke="#f5a623" stroke-width="1.8"/><path d="M8.5 12l2.4 2.4L15.6 9.7" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    LaunchSafe
+  </div>
+
+  <h1>How much money could your AI-built app be <span class="hl">leaking per day?</span></h1>
+  <p class="sub">Two of the three thieves that haunt Lovable, Bolt, v0, and Cursor apps are pure arithmetic: the <b>free-rider</b> who gets your paid plan for $0, and the <b>bill-burner</b> who runs up your AI bill. Put your numbers in — see what is at risk. Nothing leaves your browser.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Your numbers</h2>
+
+      <label for="price">Paid plan price</label>
+      <div class="row"><input type="number" id="price" value="20" min="0" step="1"><span class="unit">US$ / month</span></div>
+
+      <label for="users">Paying users</label>
+      <div class="row"><input type="number" id="users" value="100" min="0" step="1"><span class="unit">users</span></div>
+
+      <label for="bypass">Free-riders: share of plan value given away</label>
+      <div class="row"><input type="range" id="bypassRange" value="5" min="0" max="50" step="0.5">
+        <input type="number" id="bypass" value="5" min="0" max="100" step="0.5"><span class="unit">%</span></div>
+      <p class="hint">Trial farming, price tampering, forged webhooks, shared accounts. If you have never tested your paywall, 5% is optimistic, not pessimistic.</p>
+
+      <label for="aiCost">AI cost per user</label>
+      <div class="row"><input type="number" id="aiCost" value="2" min="0" step="0.1"><span class="unit">US$ / user / month</span></div>
+
+      <label for="otherCost">Email, SMS &amp; storage costs</label>
+      <div class="row"><input type="number" id="otherCost" value="30" min="0" step="1"><span class="unit">US$ / month</span></div>
+
+      <label for="abuse">Bill-burner abuse on top of normal usage</label>
+      <div class="row"><input type="range" id="abuseRange" value="50" min="0" max="300" step="5">
+        <input type="number" id="abuse" value="50" min="0" max="1000" step="5"><span class="unit">%</span></div>
+      <p class="hint">Extra AI/email/SMS spend from uncapped endpoints, bots, and OTP pumping. 100% means abuse doubles your variable bill.</p>
+    </div>
+
+    <div class="card" aria-live="polite">
+      <h2>Estimated money at risk</h2>
+      <div class="total">
+        <div class="label">Could be leaking</div>
+        <div class="per-day" id="totalDay">$0.00</div>
+        <div class="label">per day</div>
+        <div class="per-month" id="totalMonth">$0 / month</div>
+        <div class="per-year" id="totalYear">$0 / year if nothing changes</div>
+      </div>
+
+      <div class="thief">
+        <div><div class="name">🆓 The free-rider</div>
+        <div class="desc">Paid-plan revenue given away to people who never paid.</div></div>
+        <div class="amt"><b id="freeDay">$0.00/day</b><span id="freeMonth">$0/month</span></div>
+      </div>
+
+      <div class="thief">
+        <div><div class="name">🔥 The bill-burner</div>
+        <div class="desc">Extra AI, email, SMS, and storage spend charged to you.</div></div>
+        <div class="amt"><b id="billDay">$0.00/day</b><span id="billMonth">$0/month</span></div>
+      </div>
+
+      <button class="copybtn" id="copyBtn" type="button">Copy my result</button>
+      <span class="hint" id="copyMsg"></span>
+    </div>
+  </div>
+
+  <div class="assumptions">
+    <b>This is an estimate, not a measurement.</b> The maths is open so you can argue with it:
+    <ul>
+      <li>Free-rider leak = plan price × paying users × free-rider %.</li>
+      <li>Bill-burner leak = (paying users × AI cost per user + email/SMS/storage) × abuse %.</li>
+      <li>Per day = per month ÷ 30. The third thief, the data thief, is not in this number — a data leak costs trust and customers, not a tidy daily figure.</li>
+      <li>Your real leak could be zero (if your paywall and caps actually hold) or far larger (one script against an uncapped AI endpoint can burn a month of budget in a night).</li>
+    </ul>
+  </div>
+
+  <div class="cta">
+    <a class="primary" href="https://launchsafe.gumroad.com/l/free-surface-check?utm_source=calculator&amp;utm_medium=tool&amp;utm_campaign=jala2">
+      <div class="kicker">Start free</div>
+      <div class="title">Free 3-Point Surface Check</div>
+      <p>We look at what your app already shows every visitor and reply in writing within 24 hours. Quota: 3 per day. Your app, your written permission, public surface only.</p>
+    </a>
+    <a href="https://launchsafe.gumroad.com/l/money-holes-fix-kit?utm_source=calculator&amp;utm_medium=tool&amp;utm_campaign=jala2">
+      <div class="kicker">Close the holes yourself — US$19</div>
+      <div class="title">Money Holes Fix Kit</div>
+      <p>24 copy-paste fix prompts with verify steps, Supabase RLS + Firebase templates, and a bill-cap worksheet. The US$19 is credited in full toward a Three Thieves Audit if you upgrade within 30 days.</p>
+    </a>
+  </div>
+
+  <footer>
+    LaunchSafe is a defensive, AI-assisted pre-launch audit for apps you own or are authorized in writing to review. It is not a penetration test or a certification, and no calculator, kit, or audit can guarantee an app is free of holes. This page runs entirely in your browser: no sign-up, no tracking, no data sent anywhere.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var ids = ["price","users","bypass","aiCost","otherCost","abuse"];
+  var el = {};
+  ids.forEach(function(id){ el[id] = document.getElementById(id); });
+  var bypassRange = document.getElementById("bypassRange");
+  var abuseRange = document.getElementById("abuseRange");
+
+  function num(id){
+    var v = parseFloat(el[id].value);
+    return (isNaN(v) || v < 0) ? 0 : v;
+  }
+  function money(v, cents){
+    return "$" + v.toLocaleString("en-US",{minimumFractionDigits:cents,maximumFractionDigits:cents});
+  }
+  function calc(){
+    var price = num("price"), users = num("users"), bypass = num("bypass");
+    var aiCost = num("aiCost"), other = num("otherCost"), abuse = num("abuse");
+    var freeMonth = price * users * bypass / 100;
+    var billMonth = (users * aiCost + other) * abuse / 100;
+    var totalMonth = freeMonth + billMonth;
+    document.getElementById("totalDay").textContent = money(totalMonth/30, 2);
+    document.getElementById("totalMonth").textContent = money(totalMonth, 0) + " / month";
+    document.getElementById("totalYear").textContent = money(totalMonth*12, 0) + " / year if nothing changes";
+    document.getElementById("freeDay").textContent = money(freeMonth/30, 2) + "/day";
+    document.getElementById("freeMonth").textContent = money(freeMonth, 0) + "/month";
+    document.getElementById("billDay").textContent = money(billMonth/30, 2) + "/day";
+    document.getElementById("billMonth").textContent = money(billMonth, 0) + "/month";
+    return {freeMonth:freeMonth, billMonth:billMonth, totalMonth:totalMonth};
+  }
+  function sync(range, input){
+    range.addEventListener("input", function(){ input.value = range.value; calc(); });
+    input.addEventListener("input", function(){
+      var v = parseFloat(input.value);
+      if(!isNaN(v)) range.value = Math.min(parseFloat(range.max), Math.max(0, v));
+      calc();
+    });
+  }
+  sync(bypassRange, el.bypass);
+  sync(abuseRange, el.abuse);
+  ["price","users","aiCost","otherCost"].forEach(function(id){
+    el[id].addEventListener("input", calc);
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var r = calc();
+    var text = "My AI-built app could be leaking an estimated " + money(r.totalMonth/30,2) +
+      "/day (" + money(r.totalMonth,0) + "/month): free-riders " + money(r.freeMonth,0) +
+      "/month + bill-burners " + money(r.billMonth,0) + "/month. Estimate, not a measurement — run your own numbers with the LaunchSafe Money Leak Calculator.";
+    var msg = document.getElementById("copyMsg");
+    function done(){ msg.textContent = "Copied."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ msg.textContent = text; });
+    } else {
+      msg.textContent = text;
+    }
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>
