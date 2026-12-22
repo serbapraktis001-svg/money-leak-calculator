@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Money Leak Calculator — What Could Your AI-Built App Be Losing Per Day? | LaunchSafe</title>
+<title>Money Leak Calculator — What Could Your AI-Built App Be Losing Per Day? | Jagara</title>
 <meta name="description" content="Estimate how much revenue free-riders and bill-burners could be costing your Lovable, Bolt, v0, or Cursor app per day. Free, no sign-up, nothing leaves your browser.">
 <style>
   :root{
@@ -61,7 +61,7 @@
 <div class="wrap">
   <div class="brand">
     <svg class="shield" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11C7.4 20.4 4 16 4 11V5l8-3z" stroke="#f5a623" stroke-width="1.8"/><path d="M8.5 12l2.4 2.4L15.6 9.7" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    LaunchSafe
+    Jagara — money holes, watched
   </div>
 
   <h1>How much money could your AI-built app be <span class="hl">leaking per day?</span></h1>
@@ -98,22 +98,22 @@
       <h2>Estimated money at risk</h2>
       <div class="total">
         <div class="label">Could be leaking</div>
-        <div class="per-day" id="totalDay">$0.00</div>
+        <div class="per-day" id="totalDay">$7.17</div>
         <div class="label">per day</div>
-        <div class="per-month" id="totalMonth">$0 / month</div>
-        <div class="per-year" id="totalYear">$0 / year if nothing changes</div>
+        <div class="per-month" id="totalMonth">$215 / month</div>
+        <div class="per-year" id="totalYear">$2,580 / year if nothing changes</div>
       </div>
 
       <div class="thief">
         <div><div class="name">🆓 The free-rider</div>
         <div class="desc">Paid-plan revenue given away to people who never paid.</div></div>
-        <div class="amt"><b id="freeDay">$0.00/day</b><span id="freeMonth">$0/month</span></div>
+        <div class="amt"><b id="freeDay">$3.33/day</b><span id="freeMonth">$100/month</span></div>
       </div>
 
       <div class="thief">
         <div><div class="name">🔥 The bill-burner</div>
         <div class="desc">Extra AI, email, SMS, and storage spend charged to you.</div></div>
-        <div class="amt"><b id="billDay">$0.00/day</b><span id="billMonth">$0/month</span></div>
+        <div class="amt"><b id="billDay">$3.83/day</b><span id="billMonth">$115/month</span></div>
       </div>
 
       <button class="copybtn" id="copyBtn" type="button">Copy my result</button>
@@ -145,7 +145,7 @@
   </div>
 
   <footer>
-    LaunchSafe is a defensive, AI-assisted pre-launch audit for apps you own or are authorized in writing to review. It is not a penetration test or a certification, and no calculator, kit, or audit can guarantee an app is free of holes. This page runs entirely in your browser: no sign-up, no tracking, no data sent anywhere.
+    Jagara (formerly LaunchSafe) is a defensive, AI-assisted pre-launch audit for apps you own or are authorized in writing to review. It is not a penetration test or a certification, and no calculator, kit, or audit can guarantee an app is free of holes. This page runs entirely in your browser: no sign-up, no tracking, no data sent anywhere.
   </footer>
 </div>
 
@@ -197,7 +197,7 @@
     var r = calc();
     var text = "My AI-built app could be leaking an estimated " + money(r.totalMonth/30,2) +
       "/day (" + money(r.totalMonth,0) + "/month): free-riders " + money(r.freeMonth,0) +
-      "/month + bill-burners " + money(r.billMonth,0) + "/month. Estimate, not a measurement — run your own numbers with the LaunchSafe Money Leak Calculator.";
+      "/month + bill-burners " + money(r.billMonth,0) + "/month. Estimate, not a measurement — run your own numbers: https://serbapraktis001-svg.github.io/money-leak-calculator/?utm_source=copy-result&utm_medium=tool&utm_campaign=jala2";
     var msg = document.getElementById("copyMsg");
     function done(){ msg.textContent = "Copied."; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
